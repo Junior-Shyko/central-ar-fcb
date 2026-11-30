@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# banco de dados e backups
+server/data/*
+!server/data/.gitkeep
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Propósito do Ar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style id="css">
+/* Layout: card da campanha em tela cheia (título + anel), faixa de números, barra geral, meta atual da rifa, as 4 centrais, evolução, área admin */
+:root{
+  --bg:#14181b; --bg2:#1b2125; --panel:#1e2529; --line:#2c353a; --track:#2b3439;
+  --fg:#f4f6f7; --muted:#9aa5ab; --dim:#6f7b82;
+  --orange:#f2561d; --orange-soft:#ff8a5b; --cyan:#7fd8e8; --ok:#5fd39a;
+  --display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--text);font-size:16px;line-height:1.5;
+  background:
+    radial-gradient(circle at 92% -8%, rgba(242,86,29,.16) 0 260px, transparent 262px),
+    radial-gradient(circle at 92% -8%, transparent 0 330px, rgba(242,86,29,.22) 331px, transparent 333px),
+    radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+  background-attachment:scroll}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:36px 8px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand i{display:block;width:6px;height:38px;border-radius:3px;background:var(--orange)}
+.brand b{display:block;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:1rem}
+.brand span{display:block;font-size:.72rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(30,37,41,.8);border-radius:999px;padding:8px 16px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(127,216,232,.15)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:28px 24px}
+.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.32em;font-size:clamp(.8rem,1.6vw,1.05rem);text-transform:uppercase;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,8.4vw,6.4rem);line-height:.92;letter-spacing:-.03em;margin:0;text-wrap:balance;text-transform:uppercase}
+h1 em{display:block;font-style:normal;color:var(--orange)}
+.rule{width:96px;height:6px;border-radius:3px;background:var(--orange);margin:26px 0 22px}
+.lead{font-size:clamp(1.05rem,1.8vw,1.3rem);color:#c9d1d5;max-width:34ch;margin:0}
+.lead strong{color:var(--fg)}
+.ringbox{display:flex;justify-content:center}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1;max-width:100%}
+.ring svg{width:100%;height:100%;display:block}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .pct{font-family:var(--display);font-weight:900;font-size:clamp(3rem,7vw,4.6rem);line-height:1;letter-spacing:-.03em}
+.ring .ach{color:var(--cyan);font-weight:700;letter-spacing:.2em;font-size:.85rem;margin-top:12px}
+.ring .due{color:var(--muted);font-weight:700;font-size:.78rem;letter-spacing:.04em;margin-top:14px;text-transform:uppercase}
+
+/* faixa de números */
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(30,37,41,.88);border:1px solid var(--line);border-radius:18px;padding:26px 8px 26px 18px;margin-block:12px 30px;overflow:hidden}
+.stats::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--orange)}
+.stat{padding:0 24px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0}
+.stat .v{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.1;margin:10px 0 6px;white-space:nowrap}
+.stat .s{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.c-cyan{color:var(--cyan)} .c-orange{color:var(--orange-soft)}
+
+/* barra geral */
+.bar{position:relative;height:22px;border-radius:999px;background:var(--track);margin-top:14px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--orange-soft));min-width:22px}
+.bar .knob{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--cyan);border:5px solid var(--orange);transform:translate(-100%,-50%)}
+.bar .tick{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--bg)}
+.bar-legend{display:flex;justify-content:space-between;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.marks{position:relative;height:20px;margin-top:6px;font-size:.7rem;color:var(--dim);font-weight:600}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+
+section{padding-block:36px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin:6px 0 0;letter-spacing:-.01em;text-wrap:balance}
+
+/* meta atual */
+.current{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:linear-gradient(160deg,rgba(242,86,29,.12),rgba(30,37,41,.9) 45%);border:1px solid var(--line);border-radius:22px;padding:28px}
+.current .big{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:18px 0 4px}
+.current .of{color:var(--muted);font-weight:600}
+.split{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.split b{color:var(--fg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bar.two .fill.b{background:var(--cyan);border-radius:0 999px 999px 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.fact{background:rgba(20,24,27,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.fact .v{font-family:var(--display);font-weight:800;font-size:1.45rem;margin-top:4px}
+.fact .h{font-size:.75rem;color:var(--dim);margin-top:2px}
+
+/* centrais */
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.unit{border:1px solid var(--line);background:rgba(30,37,41,.8);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.unit.now{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset}
+.unit .n{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;color:var(--dim)}
+.unit.now .n{color:var(--orange)} .unit.done .n{color:var(--ok)}
+.unit .t{font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.pill{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.now{border-color:var(--orange);color:var(--orange-soft)} .pill.done{border-color:var(--ok);color:var(--ok)}
+.mini{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--orange);border-radius:999px}
+.unit.done .mini i{background:var(--ok)}
+.unit .m{font-size:.82rem;color:var(--muted)} .unit .m b{color:var(--fg)}
+
+/* evolução */
+.chart{margin-top:22px;background:rgba(30,37,41,.8);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px}
+.chart svg{width:100%;height:auto;display:block}
+.empty{color:var(--muted);font-size:.95rem;padding:18px 4px}
+
+footer{padding-block:28px 48px;border-top:1px solid var(--line);margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:.85rem}
+footer a{color:var(--muted)}
+
+/* admin */
+.admin{background:var(--bg2);border:1px solid var(--cyan);border-radius:22px;padding:26px;margin-block:20px}
+.admin h2{color:var(--cyan)}
+.admin .note{color:var(--muted);font-size:.9rem;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.f input,.f select{font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.f input:focus,.f select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.f .h{font-size:.74rem;color:var(--dim)}
+.today{border:1px dashed var(--orange);border-radius:14px;padding:16px;margin-top:18px}
+.today .grid{margin-top:10px}
+fieldset{border:0;padding:0;margin:0}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+button{font:inherit;font-weight:700;border-radius:999px;padding:12px 22px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg)}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:.9rem;color:var(--cyan)} .msg.err{color:var(--orange-soft)}
+.preview{margin-top:16px;font-size:.9rem;color:var(--muted)} .preview b{color:var(--fg)}
+.admin-link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-weight:500;border-radius:4px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .ring{width:min(100%,320px)}
+  .current{grid-template-columns:1fr}
+  .units{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr;padding:18px 16px 18px 22px;gap:16px}
+  .stat{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .stat:first-child{border-top:0;padding-top:0}
+  .units,.grid,.facts{grid-template-columns:1fr}
+  .current,.admin{padding:20px}
+  .marks{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar .fill,.mini i{transition:width .8s ease}
+}
+</style>
+<div id="app"></div>
+<script type="application/json" id="state">{"versao":1,"prazoGeral":"fevereiro","atual":1,"atualizadoEm":"2026-11-30T13:29:13.355Z","centrais":[{"nome":"Primeira central de ar","meta":5000,"valorPonto":10,"pontosVendidos":36,"avulsos":460,"prestacaoContas":"2026-12-13","sorteio":"2026-12-20"},{"nome":"Segunda central de ar","meta":5000,"valorPonto":10,"pontosVendidos":0,"avulsos":0,"prestacaoContas":"","sorteio":""},{"nome":"Terceira central de ar","meta":5000,"valorPonto":10,"pontosVendidos":0,"avulsos":0,"prestacaoContas":"","sorteio":""},{"nome":"Quarta central de ar","meta":5000,"valorPonto":10,"pontosVendidos":0,"avulsos":0,"prestacaoContas":"","sorteio":""}],"historico":[{"d":"2026-11-30","total":820}]}</script>
+<script id="main">
+(function(){
+"use strict";
+var S = JSON.parse(document.getElementById("state").textContent);
+var app = document.getElementById("app");
+var canEdit = false, artifactApi = null, adminOpen = location.hash === "#admin";
+
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function brl(n){return "R$ "+Number(n||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2});}
+function pct(a,b){return b>0?Math.min(100,a/b*100):0;}
+function pctTxt(p){return p.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";}
+function ddmm(iso){if(!iso)return "a definir";var p=iso.split("-");return p[2]+"/"+p[1];}
+function rifa(c){return (Number(c.pontosVendidos)||0)*(Number(c.valorPonto)||0);}
+function arrec(c){return rifa(c)+(Number(c.avulsos)||0);}
+function totals(){var meta=0,ar=0;S.centrais.forEach(function(c){meta+=Number(c.meta)||0;ar+=arrec(c);});return {meta:meta,ar:ar,falta:Math.max(0,meta-ar),p:pct(ar,meta)};}
+function ordinal(i){return ["Primeira","Segunda","Terceira","Quarta","Quinta","Sexta"][i]||((i+1)+"ª");}
+function status(i){var c=S.centrais[i];if(arrec(c)>=c.meta&&c.meta>0)return "done";if(i+1===S.atual)return "now";return i+1<S.atual?"done":"next";}
+function todayISO(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Fortaleza"}));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function updatedTxt(){try{var d=new Date(S.atualizadoEm);return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Fortaleza"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Fortaleza"});}catch(e){return "";}}
+
+function ringSVG(p){
+  var r=150,C=2*Math.PI*r,len=C*p/100,a=(p/100)*2*Math.PI-Math.PI/2;
+  var kx=190+r*Math.cos(a),ky=190+r*Math.sin(a);
+  return '<svg viewBox="0 0 380 380" role="img" aria-label="'+esc(pctTxt(p))+' da meta alcançado">'+
+    '<circle cx="190" cy="190" r="186" fill="#171c1f" stroke="#2c353a" stroke-width="2"/>'+
+    '<circle cx="190" cy="190" r="'+r+'" fill="none" stroke="#2b3439" stroke-width="30"/>'+
+    (p>0?'<circle cx="190" cy="190" r="'+r+'" fill="none" stroke="#f2561d" stroke-width="30" stroke-linecap="round" stroke-dasharray="'+len.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 190 190)"/>':'')+
+    '<circle cx="'+kx.toFixed(1)+'" cy="'+ky.toFixed(1)+'" r="15" fill="#f2561d"/>'+
+    '<circle cx="190" cy="190" r="134" fill="#14181b"/></svg>';
+}
+
+function chartSVG(){
+  var h=S.historico.slice().sort(function(a,b){return a.d<b.d?-1:1;});
+  if(h.length<2)return '<p class="empty">O gráfico de evolução aparece a partir do segundo dia de atualização. Hoje: <b class="num">'+esc(brl(h.length?h[0].total:0))+'</b>.</p>';
+  var W=900,H=260,pl=64,pr=16,pt=16,pb=34,T=totals();
+  var max=Math.max.apply(null,h.map(function(x){return x.total;}));
+  var steps=[1000,2500,5000,10000,20000];var top=steps.find(function(s){return s>=max*1.1;})||Math.ceil(max/5000)*5000;
+  var t0=new Date(h[0].d).getTime(),t1=new Date(h[h.length-1].d).getTime(),span=Math.max(1,t1-t0);
+  function X(d){return pl+(new Date(d).getTime()-t0)/span*(W-pl-pr);} function Y(v){return pt+(1-v/top)*(H-pt-pb);}
+  var pts=h.map(function(x){return [X(x.d),Y(x.total)];});
+  var line=pts.map(function(q,i){return (i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1);}).join(" ");
+  var area=line+" L"+pts[pts.length-1][0].toFixed(1)+" "+Y(0)+" L"+pts[0][0].toFixed(1)+" "+Y(0)+" Z";
+  var g="";for(var i=0;i<=4;i++){var v=top*i/4,y=Y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#2c353a"/><text x="'+(pl-10)+'" y="'+(y+4)+'" text-anchor="end" fill="#6f7b82" font-size="12">'+esc(brl(v))+'</text>';}
+  var lab=[h[0],h[h.length-1]];if(h.length>2)lab.splice(1,0,h[Math.floor(h.length/2)]);
+  lab.forEach(function(x,i){g+='<text x="'+X(x.d)+'" y="'+(H-10)+'" text-anchor="'+(i===0?"start":(i===lab.length-1?"end":"middle"))+'" fill="#6f7b82" font-size="12">'+esc(ddmm(x.d))+'</text>';});
+  var last=pts[pts.length-1];
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução do valor arrecadado por dia"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f2561d" stop-opacity=".35"/><stop offset="1" stop-color="#f2561d" stop-opacity="0"/></linearGradient></defs>'+g+
+    '<path d="'+area+'" fill="url(#ga)"/><path d="'+line+'" fill="none" stroke="#f2561d" stroke-width="3" stroke-linejoin="round"/>'+
+    '<circle cx="'+last[0]+'" cy="'+last[1]+'" r="7" fill="#7fd8e8" stroke="#f2561d" stroke-width="3"/></svg>';
+}
+
+function render(){
+  var T=totals(),ci=Math.min(Math.max(1,S.atual),S.centrais.length)-1,c=S.centrais[ci];
+  var cR=rifa(c),cA=Number(c.avulsos)||0,cT=cR+cA,cP=pct(cT,c.meta);
+  var pontosMeta=c.valorPonto>0?Math.ceil(Math.max(0,c.meta-cA)/c.valorPonto):0;
+  var faltamPontos=Math.max(0,pontosMeta-(Number(c.pontosVendidos)||0));
+  var n=S.centrais.length,ticks="",marks="",acc=0;
+  S.centrais.forEach(function(u,i){acc+=Number(u.meta)||0;var x=pct(acc,T.meta);if(i<n-1)ticks+='<span class="tick" style="left:'+x+'%"></span>';marks+='<span style="left:'+(x-(pct(u.meta,T.meta)/2))+'%">'+(i+1)+'ª central</span>';});
+
+  var h='';
+  h+='<div class="wrap"><header class="top"><div class="brand"><i></i><div><b>FAMÍLIA CAMPO DE BOAZ</b><span>Serrinha • Fortaleza</span></div></div>'+
+     '<span class="badge">Atualizado '+esc(updatedTxt())+'</span></header>';
+  h+='<div class="hero"><div><p class="eyebrow">Projeto Climatização</p><h1>Propósito<em>do Ar</em></h1><div class="rule"></div>'+
+     '<p class="lead">Juntos, vamos tornar nossa casa mais <strong>acolhedora, confortável e preparada para servir.</strong></p></div>'+
+     '<div class="ringbox"><div class="ring">'+ringSVG(T.p)+'<div class="center"><div class="pct num">'+esc(pctTxt(T.p))+'</div><div class="ach">ALCANÇADO</div><div class="due">Meta até '+esc(S.prazoGeral)+'</div></div></div></div></div>';
+  h+='<div class="stats"><div class="stat"><div class="label">Nossa meta</div><div class="v num">'+esc(brl(T.meta))+'</div><div class="s c-cyan">'+n+' centrais de ar</div></div>'+
+     '<div class="stat"><div class="label">Arrecadado</div><div class="v num">'+esc(brl(T.ar))+'</div><div class="s c-orange">'+esc(pctTxt(T.p))+' já alcançado</div></div>'+
+     '<div class="stat"><div class="label">Ainda falta</div><div class="v num">'+esc(brl(T.falta))+'</div><div class="s c-cyan">Vamos avançar juntos</div></div></div>';
+  h+='<div class="label">Progresso da meta</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+T.p.toFixed(1)+'">'+ticks+
+     '<span class="fill" style="width:'+Math.max(T.p,0)+'%"></span><span class="knob" style="left:max(22px,'+T.p+'%)"></span></div>'+
+     '<div class="marks">'+marks+'</div><div class="bar-legend num"><span>'+esc(pctTxt(T.p))+'</span><span>100%</span></div>';
+
+  h+='<section><div class="current"><div><div class="label" style="color:var(--orange-soft)">Meta atual · rifa em andamento</div><h2>'+esc(c.nome.toUpperCase())+'</h2>'+
+     '<div class="big num">'+esc(brl(cT))+' <span class="of" style="font-size:1rem">de '+esc(brl(c.meta))+'</span></div>'+
+     '<div class="bar two" style="height:16px"><span class="fill" style="width:'+pct(cR,c.meta)+'%;min-width:0"></span><span class="fill b" style="left:'+pct(cR,c.meta)+'%;width:'+Math.max(0,Math.min(cP,100)-pct(cR,c.meta))+'%;min-width:0"></span></div>'+
+     '<div class="split num"><span><i class="dot" style="background:var(--orange)"></i>Rifa <b>'+esc(brl(cR))+'</b></span><span><i class="dot" style="background:var(--cyan)"></i>Ofertas avulsas <b>'+esc(brl(cA))+'</b></span><span><b>'+esc(pctTxt(cP))+'</b> desta central</span></div></div>'+
+     '<div class="facts"><div class="fact"><div class="label">Valor do ponto</div><div class="v num">'+esc(brl(c.valorPonto))+'</div></div>'+
+     '<div class="fact"><div class="label">Pontos vendidos</div><div class="v num">'+esc(Number(c.pontosVendidos||0).toLocaleString("pt-BR"))+'</div><div class="h num">faltam '+esc(faltamPontos.toLocaleString("pt-BR"))+' pontos</div></div>'+
+     '<div class="fact"><div class="label">Prestação de contas</div><div class="v num">até '+esc(ddmm(c.prestacaoContas))+'</div></div>'+
+     '<div class="fact"><div class="label">Sorteio</div><div class="v num">'+esc(ddmm(c.sorteio))+'</div></div></div></div></section>';
+
+  h+='<section style="padding-top:0"><div class="label">Uma central de cada vez</div><h2>As '+n+' centrais de ar</h2><div class="units">';
+  S.centrais.forEach(function(u,i){var st=status(i),a=arrec(u),p=pct(a,u.meta);
+    h+='<div class="unit '+st+'"><span class="n num">'+(i+1)+'</span><div class="t">'+esc(u.nome)+'</div><span class="pill '+st+'">'+(st==="done"?"Concluída":st==="now"?"Em andamento":"Próxima")+'</span>'+
+       '<div class="mini"><i style="width:'+p+'%"></i></div><div class="m num"><b>'+esc(brl(a))+'</b> de '+esc(brl(u.meta))+'</div></div>';});
+  h+='</div></section>';
+
+  h+='<section style="padding-top:0"><div class="label">Dia a dia</div><h2>Evolução da arrecadação</h2><div class="chart">'+chartSVG()+'</div></section>';
+
+  h+='<div id="adminSlot"></div>';
+  h+='<footer><span>Igreja Família Campo de Boaz · Projeto Climatização</span><button type="button" class="admin-link" id="toggleAdmin">'+(adminOpen?"Fechar área administrativa":"Área administrativa")+'</button></footer></div>';
+  app.innerHTML=h;
+  document.getElementById("toggleAdmin").onclick=function(){adminOpen=!adminOpen;render();if(adminOpen){var el=document.getElementById("admin");if(el)el.scrollIntoView({behavior:"smooth"});}};
+  if(adminOpen)renderAdmin();
+}
+
+var editIdx=null;
+function renderAdmin(){
+  if(editIdx===null)editIdx=S.atual-1;
+  var c=S.centrais[editIdx];
+  var opts=S.centrais.map(function(u,i){return '<option value="'+(i+1)+'"'+(i+1===S.atual?" selected":"")+'>'+esc(u.nome)+'</option>';}).join("");
+  var eopts=S.centrais.map(function(u,i){return '<option value="'+i+'"'+(i===editIdx?" selected":"")+'>'+esc(u.nome)+'</option>';}).join("");
+  var ro=!canEdit;
+  var h='<div class="admin" id="admin"><div class="label" style="color:var(--cyan)">Somente administradores financeiros</div><h2>Atualizar arrecadação</h2>'+
+    '<p class="note">'+(ro?'Você está vendo a área administrativa sem permissão para salvar. Para atualizar, entre com a conta que recebeu acesso de edição a esta página.':'Preencha o que entrou hoje e clique em Salvar. A página pública e os gráficos são atualizados para todos na hora.')+'</p>'+
+    '<form id="af" novalidate><fieldset'+(ro?' disabled':'')+'>'+
+    '<div class="grid"><div class="f"><label for="a-atual">Meta atual (aparece em destaque)</label><select id="a-atual">'+opts+'</select></div>'+
+    '<div class="f"><label for="a-edit">Central que você está editando</label><select id="a-edit">'+eopts+'</select></div>'+
+    '<div class="f"><label for="a-prazo">Prazo geral (texto do anel)</label><input id="a-prazo" type="text" value="'+esc(S.prazoGeral)+'"></div></div>'+
+    '<div class="today"><div class="label" style="color:var(--orange-soft)">Lançamento de hoje · '+esc(c.nome)+'</div><div class="grid">'+
+    '<div class="f"><label for="a-addp">Pontos vendidos hoje</label><input id="a-addp" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span class="h">Somado ao total de pontos</span></div>'+
+    '<div class="f"><label for="a-adda">Ofertas avulsas recebidas hoje (R$)</label><input id="a-adda" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00"><span class="h">Valores fora da rifa</span></div></div></div>'+
+    '<div class="grid">'+
+    '<div class="f"><label for="a-nome">Nome da central</label><input id="a-nome" type="text" value="'+esc(c.nome)+'"></div>'+
+    '<div class="f"><label for="a-meta">Meta desta central (R$)</label><input id="a-meta" type="number" min="0" step="1" value="'+esc(c.meta)+'"></div>'+
+    '<div class="f"><label for="a-vp">Valor do ponto (R$)</label><input id="a-vp" type="number" min="0" step="0.5" value="'+esc(c.valorPonto)+'"></div>'+
+    '<div class="f"><label for="a-pv">Total de pontos vendidos</label><input id="a-pv" type="number" min="0" step="1" value="'+esc(c.pontosVendidos)+'"><span class="h">Corrija aqui se precisar</span></div>'+
+    '<div class="f"><label for="a-av">Total de ofertas avulsas (R$)</label><input id="a-av" type="number" min="0" step="0.01" value="'+esc(c.avulsos)+'"><span class="h">Corrija aqui se precisar</span></div>'+
+    '<div class="f"><label for="a-pc">Prestação de contas até</label><input id="a-pc" type="date" value="'+esc(c.prestacaoContas)+'"></div>'+
+    '<div class="f"><label for="a-so">Data do sorteio</label><input id="a-so" type="date" value="'+esc(c.sorteio)+'"></div></div>'+
+    '<p class="preview num" id="a-prev"></p>'+
+    '<div class="actions"><button type="submit" class="primary" id="a-save">Salvar e publicar</button><span class="msg" id="a-msg" role="status"></span></div>'+
+    '</fieldset></form></div>';
+  document.getElementById("adminSlot").innerHTML=h;
+  var $=function(id){return document.getElementById(id);};
+  function num(id){var v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)&&v>0?v:0;}
+  function draft(){
+    var d=JSON.parse(JSON.stringify(S)),u=d.centrais[editIdx];
+    d.atual=parseInt($("a-atual").value,10)||1; d.prazoGeral=$("a-prazo").value.trim()||S.prazoGeral;
+    u.nome=$("a-nome").value.trim()||u.nome; u.meta=num("a-meta"); u.valorPonto=num("a-vp");
+    u.pontosVendidos=Math.round(num("a-pv")+num("a-addp")); u.avulsos=Math.round((num("a-av")+num("a-adda"))*100)/100;
+    u.prestacaoContas=$("a-pc").value; u.sorteio=$("a-so").value; return d;}
+  function prev(){var d=draft(),u=d.centrais[editIdx],tot=0;d.centrais.forEach(function(x){tot+=arrec(x);});
+    $("a-prev").innerHTML='Depois de salvar: <b>'+esc(u.nome)+'</b> fica com <b>'+esc(u.pontosVendidos)+' pontos</b> ('+esc(brl(rifa(u)))+') + <b>'+esc(brl(u.avulsos))+'</b> avulsos = <b>'+esc(brl(arrec(u)))+'</b>. Total da campanha: <b>'+esc(brl(tot))+'</b>.';}
+  $("af").addEventListener("input",prev); prev();
+  $("a-edit").onchange=function(){editIdx=parseInt(this.value,10);renderAdmin();};
+  $("af").onsubmit=function(ev){ev.preventDefault();save(draft());};
+}
+
+function buildDoc(state){
+  var reset=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  var json=JSON.stringify(state).replace(/</g,"\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'+
+    '<title>Propósito do Ar</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'+
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">\n'+
+    '<style id="css">'+document.getElementById("css").textContent+'</style>\n<div id="app"></div>\n'+
+    '<script type="application/json" id="state">'+json+'<\/script>\n'+
+    '<script id="main">'+document.getElementById("main").textContent+'<\/script>\n</body></html>';
+}
+
+function save(d){
+  var msg=document.getElementById("a-msg"),btn=document.getElementById("a-save");
+  var day=todayISO(),tot=0;d.centrais.forEach(function(x){tot+=arrec(x);});
+  d.historico=(d.historico||[]).filter(function(x){return x.d!==day;});d.historico.push({d:day,total:tot});
+  d.atualizadoEm=new Date().toISOString();
+  if(!artifactApi){S=d;editIdx=null;render();var m=document.getElementById("a-msg");if(m){m.textContent="Pré-visualização local: nada foi salvo, porque esta página não está publicada.";m.className="msg err";}return;}
+  btn.disabled=true;msg.className="msg";msg.textContent="Salvando…";
+  artifactApi.publish(buildDoc(d)).then(function(){msg.textContent="Salvo. A página vai recarregar com os novos números.";})
+  .catch(function(e){btn.disabled=false;var code=e&&e.code;msg.className="msg err";
+    if(code==="conflict")msg.textContent="Outra pessoa salvou ao mesmo tempo. A página vai recarregar; confira e lance de novo.";
+    else if(code==="not_writer"||code==="not_granted"||code==="consent_required"){canEdit=false;msg.textContent="Esta conta não tem permissão para salvar. Peça acesso de edição ao responsável.";}
+    else if(code==="rate_limited")msg.textContent="Muitos salvamentos seguidos. Espere um minuto e tente de novo.";
+    else msg.textContent="Não foi possível salvar agora. Tente de novo em instantes.";});
+}
+
+render();
+window.addEventListener("hashchange",function(){if(location.hash==="#admin"&&!adminOpen){adminOpen=true;render();}});
+if(window.claude&&window.claude.use){
+  window.claude.use("artifact").then(function(a){artifactApi=a;}).catch(function(){});
+  window.claude.use("user").then(function(u){if(!u)return;return Promise.resolve(u.canEdit()).then(function(v){canEdit=!!v;if(canEdit&&!adminOpen){adminOpen=false;}render();});}).catch(function(){});
+}else{canEdit=true;}
+})();
+</script>
+</body></html>
