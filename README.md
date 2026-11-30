@@ -64,22 +64,37 @@ Antes de começar:
   (`docker network ls`).
 - Se o `sytes.net` for do plano gratuito do No-IP, confirme o nome quando pedirem, para não expirar.
 
-### Primeira publicação
+### Publicar a imagem
 
-Com a pasta do projeto no servidor:
+Na sua máquina, a partir da pasta do projeto:
+
+```bash
+docker login             # só na primeira vez, com uma conta que tenha acesso a "listados"
+docker compose build
+docker compose push
+```
+
+A imagem vai para [listados/proposito-do-ar](https://hub.docker.com/r/listados/proposito-do-ar).
+O repositório é público: nunca coloque segredos dentro da imagem. O `.env` e o banco já ficam de
+fora pelo `.dockerignore`.
+
+### Primeira instalação no servidor
+
+O servidor só precisa dos arquivos `docker-compose.yml` e `.env.example` (um `git clone` também
+serve). A imagem vem pronta do Docker Hub:
 
 ```bash
 cp .env.example .env
-docker compose build
-docker run --rm -it proposito-do-ar npm run gerar-hash   # cole a linha no .env
-openssl rand -base64 48                                  # coloque em SESSION_SECRET
+docker compose pull
+docker run --rm -it listados/proposito-do-ar npm run gerar-hash   # cole a linha no .env
+openssl rand -base64 48                                           # coloque em SESSION_SECRET
 ```
 
 No `.env`, preencha `ADMIN_CODE_HASH` (com as aspas simples), `SESSION_SECRET` e
 `LETSENCRYPT_EMAIL`. Depois:
 
 ```bash
-docker compose up -d
+docker compose up -d --no-build
 docker compose exec app npm run seed    # só na primeira vez
 ```
 
@@ -97,12 +112,17 @@ precisa alcançar o site.
 
 ### Atualizar
 
+Publique a nova imagem (`docker compose build` e `docker compose push`) e, no servidor:
+
 ```bash
-docker compose up -d --build
+docker compose pull
+docker compose up -d --no-build
 ```
 
-Depois de mudar o `.env` (para trocar o código, por exemplo), rode `docker compose up -d`.
-Um simples `restart` não relê o arquivo.
+Se o `docker-compose.yml` mudou, atualize-o no servidor antes.
+
+Depois de mudar o `.env` (para trocar o código, por exemplo), rode
+`docker compose up -d --no-build`. Um simples `restart` não relê o arquivo.
 
 **Nunca rode `docker compose down -v`**: o `-v` apaga o volume com o banco.
 

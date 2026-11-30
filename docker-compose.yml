@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: proposito-do-ar
+    image: listados/proposito-do-ar:latest
     container_name: fcb
     restart: unless-stopped
     env_file: .env
