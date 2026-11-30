@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    image: proposito-do-ar
+    container_name: fcb
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      VIRTUAL_HOST: fcb.sytes.net
+      VIRTUAL_PORT: "3000"
+      LETSENCRYPT_HOST: fcb.sytes.net
+      PORT: "3000"
+      HOST: 0.0.0.0
+      # O proxy chega por uma rede privada do Docker
+      TRUST_PROXY: uniquelocal
+    expose:
+      - "3000"
+    volumes:
+      - dados:/app/server/data
+    networks:
+      - nginx-proxy_default
+
+volumes:
+  dados:
+
+networks:
+  nginx-proxy_default:
+    external: true

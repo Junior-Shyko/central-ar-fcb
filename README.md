@@ -10,6 +10,8 @@ Tem uma página pública com o andamento e uma área administrativa protegida po
 ## Como rodar no computador
 
 Precisa do Node 22.12 ou mais novo. Todos os comandos são executados na raiz do projeto.
+Em uma máquina sem Python, use `npm install --ignore-scripts` (o banco já vem compilado, mas sem
+essa opção o npm exige o Python).
 
 ```bash
 npm install
@@ -49,49 +51,79 @@ servidor avisa no log.
 - A sessão vale 12 horas. São permitidos 5 códigos errados a cada 15 minutos por IP.
 - O `.env` nunca deve ir para o repositório.
 
-## Colocar no ar
+## Colocar no ar com Docker e nginx-proxy
 
-Um único serviço Node entrega a API e a página.
+O site roda em <https://fcb.sytes.net>, atrás do
+[nginx-proxy](https://github.com/listados/nginx-proxy). Um único container entrega a API e a página.
+
+Antes de começar:
+
+- O DNS `fcb.sytes.net` aponta para o servidor (`189.90.160.61`).
+- As portas 80 e 443 estão abertas para a internet. Sem a porta 80, o certificado não é emitido.
+- O proxy e o container do Let's Encrypt estão no ar, e a rede `nginx-proxy_default` existe
+  (`docker network ls`).
+- Se o `sytes.net` for do plano gratuito do No-IP, confirme o nome quando pedirem, para não expirar.
+
+### Primeira publicação
+
+Com a pasta do projeto no servidor:
 
 ```bash
-npm ci
+cp .env.example .env
+docker compose build
+docker run --rm -it proposito-do-ar npm run gerar-hash   # cole a linha no .env
+openssl rand -base64 48                                  # coloque em SESSION_SECRET
+```
+
+No `.env`, preencha `ADMIN_CODE_HASH` (com as aspas simples), `SESSION_SECRET` e
+`LETSENCRYPT_EMAIL`. Depois:
+
+```bash
+docker compose up -d
+docker compose exec app npm run seed    # só na primeira vez
+```
+
+O domínio fica em `VIRTUAL_HOST` e `LETSENCRYPT_HOST`, no `docker-compose.yml`. O que está em
+`environment` nesse arquivo prevalece sobre o `.env`. Não publique portas com `ports:`: só o proxy
+precisa alcançar o site.
+
+### Conferir
+
+- `docker compose logs app`: sem aviso de "Área administrativa desligada".
+- Na pasta do proxy, `docker compose logs -f letsencrypt`: acompanha a emissão do certificado.
+- Acesse o site de fora da rede do servidor (pelo 4G, por exemplo). No log, o `remoteAddress` deve
+  ser o seu IP público. Se for sempre um IP interno, o limite de tentativas está valendo para todos
+  os visitantes juntos.
+
+### Atualizar
+
+```bash
+docker compose up -d --build
+```
+
+Depois de mudar o `.env` (para trocar o código, por exemplo), rode `docker compose up -d`.
+Um simples `restart` não relê o arquivo.
+
+**Nunca rode `docker compose down -v`**: o `-v` apaga o volume com o banco.
+
+## Colocar no ar sem Docker
+
+```bash
+npm ci --ignore-scripts
 npm run build
 npm run seed     # só na primeira vez
 npm start
 ```
 
-Antes de publicar, confira:
-
 - **HTTPS é obrigatório.** O cookie de sessão é `Secure`, então o login não funciona por HTTP
   (a exceção é `localhost`).
-- **`TRUST_PROXY`**: se houver um proxy na frente (Nginx, Caddy ou o da hospedagem), informe o
-  endereço dele, como no `.env.example`. Sem isso, o limite de tentativas vale para todos os
-  visitantes juntos. Com um endereço amplo demais, ele pode ser burlado.
+- **`TRUST_PROXY`**: se houver um proxy na frente, informe o endereço dele, como no `.env.example`.
+  Sem isso, o limite de tentativas vale para todos os visitantes juntos. Com um endereço amplo
+  demais, ele pode ser burlado.
 - **Disco permanente**: o banco é um arquivo. Em hospedagens que apagam o disco a cada publicação,
   monte um volume e aponte `DB_PATH` para ele.
 - **Uma instância só**: o limite de tentativas fica na memória (zera quando o servidor reinicia)
-  e o SQLite não deve ser compartilhado entre máquinas.
-
-## Backup do banco
-
-O banco fica em `server/data/campanha.db` (ou no caminho de `DB_PATH`).
-
-```bash
-npm run backup
-```
-
-A cópia é criada na pasta `backups/`, ao lado do banco, e pode ser feita com o site no ar.
-Guarde cópias também fora do servidor.
-
-Não copie apenas o arquivo `.db` com o servidor ligado: parte dos dados recentes pode estar no
-arquivo `campanha.db-wal`.
-
-**Para restaurar:**
-
-1. Pare o servidor.
-2. Apague `campanha.db-wal` e `campanha.db-shm`, se existirem.
-3. Copie o backup por cima de `campanha.db`.
-4. Inicie o servidor.
+  e o SQLite não deve ser compartilhado entre máquinas. Isso vale também com Docker.
 
 ## Como os números são calculados
 
