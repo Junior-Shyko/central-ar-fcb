@@ -14,9 +14,17 @@ interface Props {
   children?: ReactNode;
   textoBotaoAdmin: string;
   aoClicarAdmin: () => void;
+  /** Só informado com a área administrativa aberta (sessão válida). */
+  aoBaixarRelatorio?: () => void;
 }
 
-export function PaginaPublica({ resumo, children, textoBotaoAdmin, aoClicarAdmin }: Props) {
+export function PaginaPublica({
+  resumo,
+  children,
+  textoBotaoAdmin,
+  aoClicarAdmin,
+  aoBaixarRelatorio,
+}: Props) {
   const atual = resumo.centrais.find((c) => c.id === resumo.centralAtualId);
   return (
     <div className="wrap">
@@ -32,9 +40,20 @@ export function PaginaPublica({ resumo, children, textoBotaoAdmin, aoClicarAdmin
       </main>
       <footer>
         <span>Igreja Família Campo de Boaz · Projeto Climatização</span>
-        <button type="button" className="admin-link" onClick={aoClicarAdmin}>
-          {textoBotaoAdmin}
-        </button>
+        <span style={{ display: "flex", gap: 20 }}>
+          <button type="button" className="admin-link" onClick={aoClicarAdmin}>
+            {textoBotaoAdmin}
+          </button>
+          {aoBaixarRelatorio && (
+            <button
+              type="button"
+              className="admin-link"
+              onClick={aoBaixarRelatorio}
+            >
+              Baixar relatório
+            </button>
+          )}
+        </span>
       </footer>
     </div>
   );

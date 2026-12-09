@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Resumo } from "../../server/src/dominio/tipos";
 import { ModalCodigo } from "./admin/ModalCodigo";
 import { Painel } from "./admin/Painel";
+import { baixarRelatorio } from "./admin/relatorio";
 import { buscarResumo, mensagemDe, pedir } from "./api";
 import { PaginaPublica } from "./publico/PaginaPublica";
 
@@ -60,6 +61,11 @@ export function App() {
         resumo={resumo}
         textoBotaoAdmin={painelAberto ? "Fechar área administrativa" : "Área administrativa"}
         aoClicarAdmin={() => void clicarAdmin()}
+        aoBaixarRelatorio={
+          painelAberto
+            ? () => void baixarRelatorio(resumo).catch((e) => setErro(mensagemDe(e)))
+            : undefined
+        }
       >
         {erro && (
           <p className="msg err" role="alert">

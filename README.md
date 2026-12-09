@@ -182,3 +182,4 @@ npm run typecheck
 | `DELETE /api/lancamentos/:id` | sim | Exclusão lógica (corpo: `excluidoPor`) |
 | `PUT /api/centrais/:id` | sim | Configura uma central |
 | `PUT /api/config` | sim | Meta atual e prazo geral |
+Q335MZ
