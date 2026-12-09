@@ -68,15 +68,20 @@ section{padding-block:36px}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin:6px 0 0;letter-spacing:-.01em;text-wrap:balance}
 
 /* meta atual */
-.current{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:linear-gradient(160deg,rgba(242,86,29,.12),rgba(30,37,41,.9) 45%);border:1px solid var(--line);border-radius:22px;padding:28px}
+.current{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start;background:linear-gradient(160deg,rgba(242,86,29,.12),rgba(30,37,41,.9) 45%);border:1px solid var(--line);border-radius:22px;padding:28px}
 .current .big{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:18px 0 4px}
 .current .of{color:var(--muted);font-weight:600}
 .split{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.85rem;color:var(--muted)}
 .split b{color:var(--fg)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .bar.two .fill.b{background:var(--cyan);border-radius:0 999px 999px 0}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .fact{background:rgba(20,24,27,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.pix{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(20,24,27,.7);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.pix img{display:block;width:100%;max-width:440px;height:auto;border-radius:14px;background:#fff}
+.pix figcaption{display:flex;flex-direction:column;gap:4px}
+.pix figcaption b{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.pix figcaption span{font-size:.8rem;color:var(--muted)}
 .fact .v{font-family:var(--display);font-weight:800;font-size:1.45rem;margin-top:4px}
 .fact .h{font-size:.75rem;color:var(--dim);margin-top:2px}
 

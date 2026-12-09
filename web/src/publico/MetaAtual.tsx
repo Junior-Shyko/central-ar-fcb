@@ -12,7 +12,10 @@ export function MetaAtual({ central }: { central: CentralResumo }) {
       <div className="current">
         <div>
           <div className="label" style={{ color: "var(--orange-soft)" }}>
-            Meta atual · {central.status === "concluida" ? "meta alcançada" : "rifa em andamento"}
+            Meta atual ·{" "}
+            {central.status === "concluida"
+              ? "meta alcançada"
+              : "rifa em andamento"}
           </div>
           <h2>{central.nome.toUpperCase()}</h2>
           <div className="big num">
@@ -22,8 +25,18 @@ export function MetaAtual({ central }: { central: CentralResumo }) {
             </span>
           </div>
           <div className="bar two" style={{ height: 16 }}>
-            <span className="fill" style={{ width: `${naRifa}%`, minWidth: 0 }} />
-            <span className="fill b" style={{ left: `${naRifa}%`, width: `${nosAvulsos}%`, minWidth: 0 }} />
+            <span
+              className="fill"
+              style={{ width: `${naRifa}%`, minWidth: 0 }}
+            />
+            <span
+              className="fill b"
+              style={{
+                left: `${naRifa}%`,
+                width: `${nosAvulsos}%`,
+                minWidth: 0,
+              }}
+            />
           </div>
           <div className="split num">
             <span>
@@ -38,32 +51,54 @@ export function MetaAtual({ central }: { central: CentralResumo }) {
               <b>{porcento(central.percentual)}</b> desta central
             </span>
           </div>
+          <div className="facts">
+            <Fato
+              rotulo="Valor do ponto"
+              valor={brl(central.valorPontoCentavos)}
+            />
+            <Fato
+              rotulo="Pontos vendidos"
+              valor={inteiro(central.pontos)}
+              apoio={
+                faltam === 0
+                  ? "meta alcançada"
+                  : faltam === 1
+                    ? "falta 1 ponto"
+                    : `faltam ${inteiro(faltam)} pontos`
+              }
+            />
+            <Fato
+              rotulo="Prestação de contas"
+              valor={
+                central.prestacaoContas
+                  ? `até ${diaMes(central.prestacaoContas)}`
+                  : "a definir"
+              }
+            />
+            <Fato rotulo="Sorteio" valor={diaMes(central.sorteio)} />
+          </div>
         </div>
-        <div className="facts">
-          <Fato rotulo="Valor do ponto" valor={brl(central.valorPontoCentavos)} />
-          <Fato
-            rotulo="Pontos vendidos"
-            valor={inteiro(central.pontos)}
-            apoio={
-              faltam === 0
-                ? "meta alcançada"
-                : faltam === 1
-                  ? "falta 1 ponto"
-                  : `faltam ${inteiro(faltam)} pontos`
-            }
-          />
-          <Fato
-            rotulo="Prestação de contas"
-            valor={central.prestacaoContas ? `até ${diaMes(central.prestacaoContas)}` : "a definir"}
-          />
-          <Fato rotulo="Sorteio" valor={diaMes(central.sorteio)} />
-        </div>
+        <figure className="pix">
+          <img src="/qrcode.jpeg" alt="QR Code do Pix para contribuir" />
+          <figcaption>
+            <b>Contribua pelo Pix</b>
+            <span>Aponte a câmera do celular para o QR Code</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
 }
 
-function Fato({ rotulo, valor, apoio }: { rotulo: string; valor: string; apoio?: string }) {
+function Fato({
+  rotulo,
+  valor,
+  apoio,
+}: {
+  rotulo: string;
+  valor: string;
+  apoio?: string;
+}) {
   return (
     <div className="fact">
       <div className="label">{rotulo}</div>
