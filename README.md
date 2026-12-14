@@ -1,6 +1,6 @@
 # Projeto Climatização: Propósito do Ar
 
-Site da campanha da Igreja Família Campo de Boaz (Serrinha, Fortaleza) para comprar 4 centrais de ar.
+Site da campanha da Igreja Família Campo de Boaz (Serrinha, Fortaleza) para comprar 5 centrais de ar.
 Tem uma página pública com o andamento e uma área administrativa protegida por código.
 
 - `web/`: React, Vite e TypeScript

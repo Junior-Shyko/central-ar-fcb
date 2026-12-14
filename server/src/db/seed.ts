@@ -1,6 +1,6 @@
 import type { Banco } from "./conexao.js";
 
-const NOMES = ["Primeira", "Segunda", "Terceira", "Quarta"].map((n) => `${n} central de ar`);
+const NOMES = ["Primeira", "Segunda", "Terceira", "Quarta", "Quinta"].map((n) => `${n} central de ar`);
 
 /**
  * Dados iniciais da campanha. Não faz nada (e devolve false) se o banco já tiver dados,

@@ -34,11 +34,22 @@ export function migrar(db: Banco): void {
   const jaAplicada = db.prepare("SELECT 1 FROM schema_migrations WHERE nome = ?");
   const registrar = db.prepare("INSERT INTO schema_migrations (nome) VALUES (?)");
 
+  // O SQLite só muda foreign_keys fora de transação. Com ele desligado, uma migration pode
+  // recriar uma tabela (DROP + RENAME); as chaves são conferidas antes de confirmar.
+  const fkLigado = db.pragma("foreign_keys", { simple: true }) === 1;
   for (const nome of arquivos) {
-    db.transaction(() => {
-      if (jaAplicada.get(nome)) return;
-      db.exec(readFileSync(join(PASTA_MIGRATIONS, nome), "utf8"));
-      registrar.run(nome);
-    }).immediate();
+    if (jaAplicada.get(nome)) continue;
+    if (fkLigado) db.pragma("foreign_keys = OFF");
+    try {
+      db.transaction(() => {
+        if (jaAplicada.get(nome)) return;
+        db.exec(readFileSync(join(PASTA_MIGRATIONS, nome), "utf8"));
+        const violacoes = db.pragma("foreign_key_check") as unknown[];
+        if (violacoes.length > 0) throw new Error(`Migration ${nome} deixou chaves estrangeiras inválidas.`);
+        registrar.run(nome);
+      }).immediate();
+    } finally {
+      if (fkLigado) db.pragma("foreign_keys = ON");
+    }
   }
 }

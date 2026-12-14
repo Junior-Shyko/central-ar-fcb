@@ -51,17 +51,17 @@ describe("cálculo de uma central", () => {
 });
 
 describe("totais e histórico", () => {
-  const quatro = [1, 2, 3, 4].map((id) => ({ ...central, id, ordem: id }));
+  const cinco = [1, 2, 3, 4, 5].map((id) => ({ ...central, id, ordem: id }));
 
   it("conta o excedente de uma central no total geral", () => {
     const totais = calcularTotais(
-      quatro.map((c) => calcularCentral(c, soma(c.id === 1 ? 600 : 0), 2)),
+      cinco.map((c) => calcularCentral(c, soma(c.id === 1 ? 600 : 0), 2)),
     );
     expect(totais).toEqual({
-      metaCentavos: 2_000_000,
+      metaCentavos: 2_500_000,
       arrecadadoCentavos: 600_000,
-      faltaCentavos: 1_400_000,
-      percentual: 30,
+      faltaCentavos: 1_900_000,
+      percentual: 24,
     });
   });
 
@@ -99,11 +99,11 @@ describe("totais calculados a partir do banco", () => {
     return db;
   };
 
-  it("o seed começa em R$ 300 de R$ 20.000", () => {
+  it("o seed começa em R$ 300 de R$ 25.000", () => {
     const resumo = montarResumo(banco())!;
     expect(resumo.totais.arrecadadoCentavos).toBe(30_000);
-    expect(resumo.totais.metaCentavos).toBe(2_000_000);
-    expect(resumo.totais.percentual).toBe(1.5);
+    expect(resumo.totais.metaCentavos).toBe(2_500_000);
+    expect(resumo.totais.percentual).toBe(1.2);
     expect(resumo.centrais[0]).toMatchObject({
       pontos: 30,
       prestacaoContas: "2026-12-13",

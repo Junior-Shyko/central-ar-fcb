@@ -132,7 +132,7 @@ describe("rotas administrativas", () => {
 
     const resumo = (await app.inject({ url: "/api/resumo" })).json();
     expect(resumo).toMatchObject({ centralAtualId: 2, prazoGeral: "março" });
-    expect(resumo.totais.metaCentavos).toBe(2_100_000);
+    expect(resumo.totais.metaCentavos).toBe(2_600_000);
     expect(resumo.centrais[1]).toMatchObject({ nome: "Central do salão", status: "andamento" });
     expect(resumo.centrais[0].status).toBe("proxima");
   });
